@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2b">
+    <meta name="description" content="Securely check the status of your Los Santos Police Department roleplay application.">
+    <title>Application Status | Los Santos Police Department</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/application-status.css">
+    <script src="../js/settings.js" defer></script>
+    <script src="../js/translations.js" defer></script>
+    <script src="../script.js" defer></script>
+    <script src="../js/application-status.js" defer></script>
+  </head>
+  <body data-title-key="statusDocumentTitle" data-description-key="statusMetaDescription">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <div class="notice-bar">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>LOS SANTOS POLICE DEPARTMENT</span>
+      <span class="notice-divider" aria-hidden="true"></span>
+      <span class="notice-context" data-i18n="fictionalNotice">Independent fictional FiveM roleplay project</span>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="../" data-i18n-aria="homeLabel">
+        <img class="brand-mark" src="../logo.png" alt="Los Santos Police Department seal" data-i18n-alt="sealAlt">
+        <span class="brand-copy"><span class="brand-kicker">CITY OF LOS SANTOS</span><span class="brand-name">POLICE DEPARTMENT</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n-aria="menuLabel">
+        <span class="sr-only" data-i18n="menuToggle">Open or close menu</span><span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" data-i18n-aria="mainNavigation">
+        <a href="../#home" data-i18n="navHome">Home</a>
+        <a href="../#about" data-i18n="navAbout">About Us</a>
+        <a href="../#structure" data-i18n="navStructure">Department Structure</a>
+        <a href="../#divisions" data-i18n="navDivisions">Divisions</a>
+        <a href="../recruitment/" data-i18n="navRecruitment">Recruitment</a>
+        <a href="../#news" data-i18n="navNews">Newsroom</a>
+        <a href="../#contact" data-i18n="navContact">Contact</a>
+        <a class="nav-personnel-login" href="../personnel/login/" data-i18n="personnelLogin">Personnel Login</a>
+        <label class="language-control"><span class="sr-only" data-i18n="languageLabel">Website language</span><select class="language-select" data-i18n-aria="languageLabel"><option value="en">English</option><option value="tr">Türkçe</option></select></label>
+        <a class="nav-contact" href="#status-form"><span data-i18n="checkStatus">Check Application Status</span><span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="status-page" id="main">
+      <section class="status-hero">
+        <div class="page-width">
+          <p class="eyebrow" data-i18n="statusEyebrow">APPLICANT SERVICES</p>
+          <h1 data-i18n="statusTitle">Application Status</h1>
+          <p data-i18n="statusIntro">Enter the tracking code you received after submitting your application. Only status information is shown here.</p>
+        </div>
+      </section>
+      <section class="status-content section-pad">
+        <div class="status-card">
+          <div class="status-card-heading"><span class="status-seal" aria-hidden="true">LSPD</span><div><p class="eyebrow" data-i18n="statusLookupEyebrow">SECURE STATUS LOOKUP</p><h2 data-i18n="statusLookupTitle">Check your application</h2></div></div>
+          <div class="backend-notice" id="status-backend-notice" role="alert" data-i18n="statusBackendSetup">Status lookup is unavailable until the department configures Supabase and deploys the secure status function.</div>
+          <form id="status-form" novalidate>
+            <label class="form-field" for="tracking-code-input"><span data-i18n="trackingCodeField">Application Tracking Code</span><input id="tracking-code-input" name="trackingCode" required maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" pattern="LSPD-[0-9]{4}-[A-HJ-NP-Z2-9]{6}" data-i18n-placeholder="trackingCodePlaceholder" placeholder="LSPD-2026-8X92KQ"><small class="field-error" id="tracking-code-error"></small></label>
+            <button class="button button-gold" id="check-status-button" type="submit"><span data-i18n="searchStatus">Check Status</span><span aria-hidden="true">→</span></button>
+            <p class="status-error" id="status-error" role="alert" hidden></p>
+          </form>
+          <section class="status-result" id="status-result" hidden aria-live="polite" aria-labelledby="status-result-title">
+            <h2 id="status-result-title" data-i18n="statusResultTitle">Application status</h2>
+            <dl>
+              <div><dt data-i18n="trackingCodeField">Application Tracking Code</dt><dd id="result-code"></dd></div>
+              <div><dt data-i18n="submittedDate">Submission Date</dt><dd id="result-date"></dd></div>
+              <div><dt data-i18n="applicationStatusLabel">Application Status</dt><dd><span class="status-badge" id="result-status"></span></dd></div>
+              <div><dt data-i18n="generalMessageLabel">General Department Message</dt><dd id="result-message"></dd></div>
+            </dl>
+            <p class="status-privacy" data-i18n="statusPrivacy">Private application answers and internal department notes are never displayed on this page.</p>
+          </section>
+          <p class="status-help"><span data-i18n="statusNeedCode">Need to submit an application?</span> <a href="../recruitment/#application" data-i18n="beginApplication">Begin Application</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-width">
+        <div class="footer-main">
+          <a class="brand footer-brand" href="../" data-i18n-aria="homeLabel"><img class="brand-mark" src="../logo.png" alt="" aria-hidden="true"><span class="brand-copy"><span class="brand-kicker">CITY OF LOS SANTOS</span><span class="brand-name">POLICE DEPARTMENT</span></span></a>
+          <div class="footer-links"><h3 data-i18n="footerExplore">EXPLORE</h3><a href="../#about" data-i18n="navAbout">About Us</a><a href="../#structure" data-i18n="navStructure">Department Structure</a><a href="../recruitment/" data-i18n="navRecruitment">Recruitment</a></div>
+          <div class="footer-links"><h3 data-i18n="footerResources">RESOURCES</h3><a href="./" data-i18n="applicationStatusLink">Application Status</a><a href="../#contact" data-i18n="navContact">Contact</a><a class="discord-link" href="../#contact" data-config-url="discordUrl" data-i18n="discordFooter">Discord Community ↗</a></div>
+          <div class="footer-address"><span class="eyebrow" data-i18n="footerService">SERVING LOS SANTOS</span><p data-i18n="contactAddress">Los Santos, San Andreas<br>FiveM Roleplay Community</p><label class="language-control footer-language"><span data-i18n="languageFooter">LANGUAGE</span><select class="language-select" data-i18n-aria="languageLabel"><option value="en">English</option><option value="tr">Türkçe</option></select></label></div>
+        </div>
+        <div class="footer-bottom"><p>© <span id="current-year">2026</span> Los Santos Police Department</p><p class="footer-disclaimer" data-i18n="footerDisclaimer">This independent fictional FiveM roleplay project is not affiliated with or endorsed by the real Los Angeles Police Department or any government agency.</p><a href="#main" class="back-top" data-i18n="backToTop">BACK TO TOP ↑</a></div>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+[hidden] { display: none !important; }
+
+.status-hero { padding: 72px 0; color: #fff; background: linear-gradient(110deg,rgba(9,17,29,.96),rgba(16,26,43,.82)),url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1800&q=82") center/cover; }
+.status-hero .eyebrow { color: var(--gold-light); }
+.status-hero h1 { margin: 0 0 12px; font-size: clamp(40px,6vw,64px); }
+.status-hero p:last-child { max-width: 620px; margin: 0; color: #d4d8de; font-size: 13px; }
+.status-content { display: grid; place-items: start center; background: var(--paper); }
+.status-card { width: min(100%,750px); padding: 34px; border: 1px solid #e0e2e3; background: #fff; box-shadow: 0 12px 35px rgba(15,25,39,.06); }
+.status-card-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 23px; }
+.status-seal { display: grid; width: 56px; height: 56px; flex: 0 0 56px; place-items: center; border: 1px solid #c8b77f; border-radius: 50%; color: #9a804a; font-family: var(--serif); font-size: 11px; font-weight: 700; }
+.status-card-heading .eyebrow { margin-bottom: 4px; }
+.status-card-heading h2, .status-result h2 { color: var(--navy); font-size: 26px; }
+.status-card form { display: grid; gap: 16px; }
+.status-card .form-field { display: grid; gap: 7px; color: #29364a; font-size: 11px; font-weight: 600; }
+.status-card input { width: 100%; min-height: 48px; padding: 11px 13px; border: 1px solid #cfd4d9; border-radius: 0; color: #1b2737; background: #fff; font: 600 14px/1.4 var(--sans); letter-spacing: 1px; }
+.status-card input:focus { border-color: #a58a52; outline: 2px solid #d8c58f; outline-offset: 1px; }
+.status-card .button { justify-self: start; border: 0; cursor: pointer; }
+.status-card .button:disabled { cursor: wait; opacity: .6; }
+.status-error { margin: 0; padding: 10px 13px; border-left: 3px solid #a03d30; color: #70271e; background: #fff4f1; font-size: 11px; }
+.status-result { margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--line); }
+.status-result h2 { margin-bottom: 14px; font-size: 21px; }
+.status-result dl { margin: 0; border-top: 1px solid var(--line); }
+.status-result dl > div { display: grid; grid-template-columns: minmax(165px,.65fr) 1fr; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.status-result dt { color: #697484; font-size: 10px; font-weight: 700; }
+.status-result dd { margin: 0; color: #202c3d; font-size: 11px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.status-badge { display: inline-block; padding: 4px 9px; color: #6a531e; background: #f2e8cb; font-size: 9px; font-weight: 700; letter-spacing: .7px; }
+.status-badge.status-under_review { color: #26476e; background: #e1ebf6; }
+.status-badge.status-accepted { color: #24553d; background: #deeee4; }
+.status-badge.status-rejected { color: #762f2b; background: #f4e3e1; }
+.status-privacy { margin: 15px 0 0; color: #747e8b; font-size: 9px; }
+.status-help { margin: 22px 0 0; color: #687384; font-size: 10px; }
+.status-help a { margin-left: 5px; color: #846c3e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 760px) {
+  .status-hero { padding: 55px 0; }
+  .status-card { padding: 25px 18px; }
+  .status-result dl > div { grid-template-columns: 1fr; gap: 5px; }
+}

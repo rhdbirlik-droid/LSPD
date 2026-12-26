@@ -1,0 +1,10 @@
+project_id = "lspd-application-system"
+
+[functions.submit-application]
+verify_jwt = false
+
+[functions.check-application-status]
+verify_jwt = false
+
+[functions.manage-personnel]
+verify_jwt = false
